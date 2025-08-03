@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Listings</title>
+</head>
+<body>
+    <h2>All Job Listings</h2>
+
+    <ul>
+      {% for job in jobs %}
+        <li>
+          <strong>{{ job.title }}</strong> - {{ job.location }} <br>
+          Description: {{ job.description }} <br>
+          Skills: {{ job.skills }} <br>
+          Deadline: {{ job.deadline }} <br>
+          Posted by: {{ job.employer.username }} <br>
+          <!-- 👇 Apply link -->
+          <a href="{% url 'apply_job' job.id %}">Apply</a>
+        </li>
+        <hr>
+      {% empty %}
+        <li>No jobs available.</li>
+      {% endfor %}
+    </ul>
+</body>
+</html>

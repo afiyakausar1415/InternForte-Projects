@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShop - Ecommerce Listing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ShopEase</h1>
+    <nav>
+      <ul id="category-list">
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Electronics')">Electronics</li>
+        <li onclick="filterCategory('Clothing')">Clothing</li>
+        <li onclick="filterCategory('Accessories')">Accessories</li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <label>Price Range:
+      <select onchange="filterPrice(this.value)">
+        <option value="all">All</option>
+        <option value="0-50">Below $50</option>
+        <option value="50-100">$50 - $100</option>
+        <option value="100+">Above $100</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="product-list" id="product-list">
+    <!-- Products will be injected here -->
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
